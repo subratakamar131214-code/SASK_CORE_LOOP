@@ -100,8 +100,8 @@
     "spent_usd": 0.0,
     "treasury_balance_usd": 0.0
   },
-  "cycle": 74,
-  "duration_seconds": 0.073,
+  "cycle": 80,
+  "duration_seconds": 0.054,
   "feedback": {
     "accepted": 0,
     "dropped": 0,
@@ -134,7 +134,7 @@
   "opportunities": [
     {
       "budget_owner": "Platform or release engineering manager",
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "evidence_ids": [],
       "id": "opp-9f7a24b5c884",
       "kind": "focus_validation",
@@ -147,7 +147,7 @@
     },
     {
       "budget_owner": "API platform or integration engineering lead",
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "evidence_ids": [],
       "id": "opp-6f04f01b6537",
       "kind": "seed_validation",
@@ -162,23 +162,23 @@
   "packages": [
     {
       "archive": "dist/ci-failure-diagnoser/sask-ci-diagnoser-0.1.0.zip",
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "file_count": 13,
       "license": "MIT",
       "niche_id": "ci-failure-diagnoser",
       "product_name": "sask-ci-diagnoser",
-      "sha256": "6524b6be99769f7e4f184c98a46531d9c105353db2aee1a66cab68dc0f6cfad3",
+      "sha256": "d3accf7e37be1ce04c5b5f66847029edcb93aeae3ac23c4dc1d0bc3f3e85adc2",
       "size_bytes": 8689,
       "version": "0.1.0"
     },
     {
       "archive": "dist/openapi-schema-migrator/sask-openapi-migrator-0.1.0.zip",
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "file_count": 13,
       "license": "MIT",
       "niche_id": "openapi-schema-migrator",
       "product_name": "sask-openapi-migrator",
-      "sha256": "bdfc98e42b938dabe585aacede51bd8d14e2d553a1ac6552166166002c6d6871",
+      "sha256": "cd3184a50be1fb260cfe24e4442f1f3243dcd531de375dbd73264f163a87f29c",
       "size_bytes": 9791,
       "version": "0.1.0"
     }
@@ -186,7 +186,7 @@
   "pages": [
     {
       "channel_count": 4,
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "niche_id": "ci-failure-diagnoser",
       "path": "dist/site/ci-failure-diagnoser/index.html",
       "sha256": "7fe596a2e775441672bd216d67de228831636c29bf9b223ba5f2ac4a29f47eec",
@@ -194,7 +194,7 @@
     },
     {
       "channel_count": 4,
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "niche_id": "openapi-schema-migrator",
       "path": "dist/site/openapi-schema-migrator/index.html",
       "sha256": "78f2b7a0b073f7395f273e2c5e0aaf66c07507c212502b2b0c620a48b93a13a9",
@@ -204,30 +204,30 @@
   "releases": [
     {
       "archive": "dist/ci-failure-diagnoser/sask-ci-diagnoser-0.1.0.zip",
-      "archive_sha256": "6524b6be99769f7e4f184c98a46531d9c105353db2aee1a66cab68dc0f6cfad3",
+      "archive_sha256": "d3accf7e37be1ce04c5b5f66847029edcb93aeae3ac23c4dc1d0bc3f3e85adc2",
       "build_digest": "28b4dcacbc07c45c12211374dc82eb057979d0ca5ce7289dcc5f3f375fa7b45d",
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "landing_page": "dist/site/ci-failure-diagnoser/index.html",
       "niche_id": "ci-failure-diagnoser",
       "notes": "Deterministic state release (offline): summarize verified maintenance changes, sanitized telemetry counts, and known limitations. This release makes no financial promises.\n\nOffline fallback digest: 0dba887a1468. No cloud endpoint was contacted.",
       "product_name": "sask-ci-diagnoser",
       "published_url": null,
-      "release_id": "rel-2b61e35d6e16",
+      "release_id": "rel-743297302e92",
       "status": "prepared",
       "tag": "v0.1.0-ci-failure-diagnoser",
       "version": "0.1.0"
     },
     {
       "archive": "dist/openapi-schema-migrator/sask-openapi-migrator-0.1.0.zip",
-      "archive_sha256": "bdfc98e42b938dabe585aacede51bd8d14e2d553a1ac6552166166002c6d6871",
+      "archive_sha256": "cd3184a50be1fb260cfe24e4442f1f3243dcd531de375dbd73264f163a87f29c",
       "build_digest": "deb0af922cc133aa6d4d437c0801ede312b8861b20f50ae8b2bcf5e519a0d02a",
-      "created_at": "2026-11-29T06:24:27Z",
+      "created_at": "2026-11-29T20:08:25Z",
       "landing_page": "dist/site/openapi-schema-migrator/index.html",
       "niche_id": "openapi-schema-migrator",
       "notes": "Deterministic state release (offline): summarize verified maintenance changes, sanitized telemetry counts, and known limitations. This release makes no financial promises.\n\nOffline fallback digest: de073efa1611. No cloud endpoint was contacted.",
       "product_name": "sask-openapi-migrator",
       "published_url": null,
-      "release_id": "rel-743d8edc9e5d",
+      "release_id": "rel-8ef6a3f23d5e",
       "status": "prepared",
       "tag": "v0.1.0-openapi-schema-migrator",
       "version": "0.1.0"
