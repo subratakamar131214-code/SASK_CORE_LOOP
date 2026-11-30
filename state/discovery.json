@@ -1,0 +1,61 @@
+{
+  "auto_send_enabled": false,
+  "briefs": [
+    {
+      "audience": "Human owner conducting early-user conversations",
+      "auto_send_enabled": false,
+      "focus_bottleneck": "Release engineering loses hours every week triaging red pipelines by hand, which blocks deploys and hides the real failing dependency.",
+      "human_actions": [
+        "Review this brief and confirm the bottleneck is accurate",
+        "Send only to people you have a legitimate reason to contact",
+        "Never send bulk, scraped, or unsolicited outreach",
+        "Record only sanitized answers with the pain-interview importer"
+      ],
+      "human_review_required": true,
+      "kind": "discovery_brief",
+      "niche_id": "ci-failure-diagnoser",
+      "questions": [
+        "Walk me through Release engineering loses hours every week triaging red pipelines by hand, which blocks deploys and hides the real failing dependency.. What breaks today, and what happens to the release or deploy when it does?",
+        "How often did this happen in the last month, and does it cluster around specific releases, weeks, or customers?",
+        "What did the last failure cost in downtime, rework, or engineering hours? Who absorbs that cost?",
+        "Who owns the budget for this problem (Platform or release engineering manager), and what approval process applies?",
+        "What do you use today, and what would make you switch or renew a paid hosted or pro workflow?",
+        "Would you pay recurringly for a reliable hosted or pro workflow that prevents this? What monthly price band feels obvious, and what reliability evidence would you need before paying?"
+      ],
+      "sensor_evidence": "score=0.646; feedback_pressure=0.00; urgency=0.96; failure_cost=0.95; recurrence=0.90; recurring_wtp=0.82",
+      "title": "Discovery brief: CI/CD failure diagnostics"
+    },
+    {
+      "audience": "Human owner conducting early-user conversations",
+      "auto_send_enabled": false,
+      "focus_bottleneck": "API teams break downstream consumers during schema releases and cannot prove compatibility before shipping.",
+      "human_actions": [
+        "Review this brief and confirm the bottleneck is accurate",
+        "Send only to people you have a legitimate reason to contact",
+        "Never send bulk, scraped, or unsolicited outreach",
+        "Record only sanitized answers with the pain-interview importer"
+      ],
+      "human_review_required": true,
+      "kind": "discovery_brief",
+      "niche_id": "openapi-schema-migrator",
+      "questions": [
+        "Walk me through API teams break downstream consumers during schema releases and cannot prove compatibility before shipping.. What breaks today, and what happens to the release or deploy when it does?",
+        "How often did this happen in the last month, and does it cluster around specific releases, weeks, or customers?",
+        "What did the last failure cost in downtime, rework, or engineering hours? Who absorbs that cost?",
+        "Who owns the budget for this problem (API platform or integration engineering lead), and what approval process applies?",
+        "What do you use today, and what would make you switch or renew a paid hosted or pro workflow?",
+        "Would you pay recurringly for a reliable hosted or pro workflow that prevents this? What monthly price band feels obvious, and what reliability evidence would you need before paying?"
+      ],
+      "sensor_evidence": "score=0.581; feedback_pressure=0.00; urgency=0.80; failure_cost=0.85; recurrence=0.72; recurring_wtp=0.70",
+      "title": "Discovery brief: OpenAPI schema migration reports"
+    }
+  ],
+  "files": [
+    "state/handoff/discovery/ci-failure-diagnoser.md",
+    "state/handoff/discovery/openapi-schema-migrator.md",
+    "state/handoff/discovery/index.json"
+  ],
+  "hard_cap_usd": 0.0,
+  "human_review_required": true,
+  "output_dir": "state/handoff/discovery"
+}

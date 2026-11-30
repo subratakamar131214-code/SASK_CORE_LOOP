@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-11-30T12:32:22Z",
+  "human_owned_only": true,
+  "packets": [
+    {
+      "audience": "Human owner speaking with engineering leaders",
+      "checklist": [
+        "Invariant digest matches the pinned value",
+        "Ledger chain validates with zero infrastructure cost",
+        "No customer names, secrets, or private data appear in the proof"
+      ],
+      "human_actions": [
+        "Review the proof for accuracy before sharing it",
+        "Share only sanitized summaries with prospective design partners",
+        "Never promise uptime, revenue, or compliance outcomes"
+      ],
+      "kind": "reliability_proof",
+      "objective": "Prove the product behaves deterministically and within budget.",
+      "system_prepared": [
+        "Hash-chained ledger summary and invariant digest",
+        "Offline deterministic fallback evidence",
+        "Zero-cost inference and packaging receipts"
+      ],
+      "title": "Reliability proof for design partners"
+    },
+    {
+      "audience": "Human owner and design partner engineers",
+      "checklist": [
+        "Benchmark runs offline with zero network calls",
+        "Generated tests pass in the partner environment",
+        "Results are reproducible across two runs"
+      ],
+      "human_actions": [
+        "Ask the design partner for permission before running on their logs",
+        "Run the benchmark with the partner present and record the outcome",
+        "Record only sanitized results; never copy raw customer logs"
+      ],
+      "kind": "benchmark_proof",
+      "objective": "Run a reproducible offline benchmark before asking for money.",
+      "system_prepared": [
+        "Deterministic product builds and generated tests",
+        "Sanitized scoring evidence and component breakdown",
+        "Offline cycle command that writes nothing to the repository"
+      ],
+      "title": "Benchmark and reliability proof plan"
+    },
+    {
+      "audience": "Human owner only",
+      "checklist": [
+        "Recipient is a real practitioner or budget owner with a plausible recurring pain",
+        "Message is personal, short, and does not promise revenue or uptime",
+        "Conversation notes are sanitized before they enter the inbox"
+      ],
+      "human_actions": [
+        "Send messages individually to people you already have a reason to contact",
+        "Do not buy lists or send bulk or unsolicited outreach",
+        "Respect opt-outs immediately and never pressure for payment"
+      ],
+      "kind": "design_partner_outreach",
+      "objective": "Start genuine conversations with high-pain recurring buyers.",
+      "system_prepared": [
+        "Qualification criteria focused on urgency, failure cost, recurrence, and budget",
+        "One-to-one message draft for ci-failure-diagnoser",
+        "Privacy-safe note-taking template"
+      ],
+      "title": "One-to-one design partner outreach"
+    },
+    {
+      "audience": "Human owner conducting the call",
+      "checklist": [
+        "At least one concrete recurring bottleneck is documented",
+        "Budget owner is named by role, not by personal data",
+        "Recurring reliability need is explicit"
+      ],
+      "human_actions": [
+        "Run the call yourself and build genuine trust",
+        "Record only sanitized notes; remove names, emails, and private data",
+        "Save sanitized answers to the interview insights file for ingestion"
+      ],
+      "kind": "interview_script",
+      "objective": "Capture recurring pain, failure cost, budget ownership, and trust needs.",
+      "system_prepared": [
+        "Questionnaire focused on recurring expensive B2B pain",
+        "Sanitized insight schema that the sensor layer treats as top priority",
+        "Follow-up checklist for reliability proof"
+      ],
+      "title": "Design partner interview script"
+    },
+    {
+      "audience": "Human owner meeting platform or agency partners",
+      "checklist": [
+        "Partner has a measurable distribution channel",
+        "Integration requires no paid API or paid infrastructure",
+        "No revenue share is promised by automated code"
+      ],
+      "human_actions": [
+        "Choose partners whose users already hit this recurring pain",
+        "Negotiate scope, attribution, and support boundaries yourself",
+        "Sign agreements and handle money only through approved human processes"
+      ],
+      "kind": "partnership_pitch",
+      "objective": "Propose a reliability integration that compounds distribution.",
+      "system_prepared": [
+        "Reliability proof summary and ledger chain status",
+        "Niche and workflow bottleneck context",
+        "Integration scope that stays free and open-core"
+      ],
+      "title": "Partnership pitch brief"
+    },
+    {
+      "audience": "Human owner and their professional advisers",
+      "checklist": [
+        "Legal entity and contract terms are reviewed by a professional",
+        "Tax registration and invoicing are configured",
+        "Payout account is verified and isolated from the repository",
+        "Refund, cancellation, and data-processing terms are published",
+        "Automated payouts remain disabled"
+      ],
+      "human_actions": [
+        "Set up the legal entity, contracts, and terms of service",
+        "Register for tax and configure invoices and refunds",
+        "Open the payout account and store credentials only in the platform vault",
+        "Configure hosted checkout; never commit payment credentials"
+      ],
+      "kind": "payment_legal_checklist",
+      "objective": "Make paid operations lawful and durable without automated money handling.",
+      "system_prepared": [
+        "Zero-cost release evidence and open-core license inventory",
+        "Sanitized security and data-handling summary",
+        "Checklist of human-only setup steps"
+      ],
+      "title": "Payment, legal, tax, and banking readiness checklist"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "approval_required": true,
+  "generated_at": "2026-11-30T12:32:23Z",
+  "live_execution_allowed": false,
+  "owner_vault_touched": false,
+  "packets": [
+    {
+      "approval_required": true,
+      "audience": "Human owner handling the marketplace account",
+      "channel_kind": "marketplace",
+      "checklist": [
+        "Confirm marketplace policy allows this product and category",
+        "Use a sanitized demo, screenshots, and changelog with no secrets or PII",
+        "Choose a pricing model: free core plus paid extension, or one-time price",
+        "Verify platform billing, fees, refund policy, and payout ownership",
+        "Attach tests, quickstart docs, license, and package checksums",
+        "Scan listing text and assets for secrets, PII, and unsupported claims"
+      ],
+      "human_actions": [
+        "Create the listing as a draft in your own marketplace account",
+        "Set the price, trial, tax, and payout settings",
+        "Review and publish only after the checklist is complete",
+        "Handle platform reviewer questions and support requests"
+      ],
+      "kind": "channel_marketplace",
+      "live_execution_allowed": false,
+      "niche_id": "ci-failure-diagnoser",
+      "objective": "Publish a compliant listing for a low-friction, platform-billed product.",
+      "owner_vault_touched": false,
+      "system_prepared": [
+        "Sanitized product build, tests, and MIT license",
+        "Deterministic package archive with SHA-256 manifest",
+        "Channel composite score and modeled value units"
+      ],
+      "title": "Marketplace listing: sask-ci-diagnoser"
+    },
+    {
+      "approval_required": true,
+      "audience": "Human owner reviewing issue-backed rewards",
+      "channel_kind": "bounty",
+      "checklist": [
+        "Scope summary matches the funder's acceptance criteria",
+        "Reproduce the issue and capture a failing test",
+        "Implement the smallest correct fix with regression coverage",
+        "Run ruff, mypy, pytest, and package checks before submitting",
+        "Confirm one-off payout terms; never assume recurring revenue",
+        "Record the payout as human-owned revenue, not simulated income"
+      ],
+      "human_actions": [
+        "Confirm the reward, scope, deadline, and payout terms with the funder",
+        "Accept the bounty only under your own identity and account",
+        "Submit the fix and request payout review",
+        "Decline duplicate, unclear, or non-compliant bounty terms"
+      ],
+      "kind": "channel_bounty",
+      "live_execution_allowed": false,
+      "niche_id": "ci-failure-diagnoser",
+      "objective": "Convert explicit bounty demand into a scoped, one-off paid delivery.",
+      "owner_vault_touched": false,
+      "system_prepared": [
+        "Issue and label inventory from sanitized feedback",
+        "Reproduction notes and affected workflow summary",
+        "Effort estimate derived from buildability and scope"
+      ],
+      "title": "Bounty scope: CI/CD failure diagnostics"
+    },
+    {
+      "approval_required": true,
+      "audience": "Human owner running checkout and support",
+      "channel_kind": "paid_template",
+      "checklist": [
+        "Define tiers: free core, pro starter kit, and optional team bundle",
+        "Keep the open-core boundary explicit: no private customer data in paid files",
+        "Write a quickstart, a demo, and a migration/schema example",
+        "Include tests and a license; scan every template for secrets and PII",
+        "Insert your own checkout link; the system never creates payment links",
+        "Verify margin assumptions exclude paid infrastructure"
+      ],
+      "human_actions": [
+        "Choose the tier structure and set prices",
+        "Replace <HUMAN_CHECKOUT_URL> with your own checkout page",
+        "Publish the free core and the paid template under the MIT core license",
+        "Own refunds, support, and customer communication"
+      ],
+      "kind": "channel_paid_template",
+      "live_execution_allowed": false,
+      "niche_id": "ci-failure-diagnoser",
+      "objective": "Ship a high-margin starter kit while keeping the core open.",
+      "owner_vault_touched": false,
+      "system_prepared": [
+        "Open-core starter kit outline and sample schema",
+        "Quickstart documentation skeleton and test suite",
+        "Open-core boundary notes for the human owner"
+      ],
+      "title": "Paid template launch: sask-ci-diagnoser starter kit"
+    },
+    {
+      "approval_required": true,
+      "audience": "Human owner conducting discovery and delivery",
+      "channel_kind": "custom_audit",
+      "checklist": [
+        "Discovery: who is affected, how often, and what the failure costs",
+        "Define pass/fail criteria and the exact deliverable scope",
+        "Frame a fixed fee or retainer with clear exclusions",
+        "Prepare a 30-minute call agenda and boundary script",
+        "Use sanitized artifacts only; never commit client data or secrets",
+        "Avoid guaranteeing uptime, revenue, or compliance outcomes"
+      ],
+      "human_actions": [
+        "Run the discovery call and confirm the client's actual bottleneck",
+        "Agree a fixed fee or retainer in writing before work starts",
+        "Deliver findings yourself and keep client data out of the repository",
+        "Decline engagements that require unsupported compliance or uptime claims"
+      ],
+      "kind": "channel_custom_audit",
+      "live_execution_allowed": false,
+      "niche_id": "ci-failure-diagnoser",
+      "objective": "Offer a fixed-fee, human-delivered reliability or schema audit.",
+      "owner_vault_touched": false,
+      "system_prepared": [
+        "Audit discovery questions and pass/fail criteria template",
+        "Evidence pack summarizing sanitized failure patterns",
+        "Deliverable outline and boundary notes"
+      ],
+      "title": "Custom audit offer: CI/CD failure diagnostics"
+    },
+    {
+      "approval_required": true,
+      "audience": "Human owner approving hosted infrastructure and billing",
+      "channel_kind": "recurring_saas",
+      "checklist": [
+        "ROI summary: modeled units and recurring upside are documented",
+        "Risk limits: zero spend in bootstrap, no paid infra before settled revenue",
+        "Human approval before any live payment or hosting commitment",
+        "Privacy and data-retention plan for hosted customer data",
+        "Support and uptime boundaries stated honestly",
+        "OWNER_VAULT is excluded from every allocation path"
+      ],
+      "human_actions": [
+        "Verify the payment provider, refunds, privacy, and data handling",
+        "Approve any paid hosting only after settled SYSTEM_TREASURY revenue exists",
+        "Keep OWNER_VAULT separate and untouched",
+        "Set the recurring price, support boundary, and cancellation policy"
+      ],
+      "kind": "channel_recurring_saas",
+      "live_execution_allowed": false,
+      "niche_id": "ci-failure-diagnoser",
+      "objective": "Prepare a compounding recurring tier without violating zero-spend.",
+      "owner_vault_touched": false,
+      "system_prepared": [
+        "Recurring-value evidence from verified pain signals",
+        "Treasury allocation summary and modeled net units",
+        "Maintenance and hosting risk notes"
+      ],
+      "title": "Hosted/pro tier plan: sask-ci-diagnoser"
+    },
+    {
+      "approval_required": true,
+      "audience": "Human owner approving any research or capital action",
+      "channel_kind": null,
+      "checklist": [
+        "Research-only status: live trading and live investing are disabled",
+        "Paper capital: 40.0 simulated units; no real funds at risk",
+        "Modeled net units are planning scores, not financial forecasts",
+        "Paper strategies: Paper strategy: paper_momentum net=1.720; Paper strategy: treasury_allocation_model net=1.500; Paper strategy: index_backtest_baseline net=1.360",
+        "SYSTEM_TREASURY loss cap remains 0.00 while live research is disabled",
+        "OWNER_VAULT is excluded from every research and allocation path"
+      ],
+      "human_actions": [
+        "Verify broker/exchange compliance, licensing, and tax before any live action",
+        "Update invariants through a human-reviewed commit to enable live research",
+        "Confirm SYSTEM_TREASURY loss caps and keep OWNER_VAULT untouched",
+        "Run paper simulations first; never place live orders from this loop"
+      ],
+      "kind": "capital_research_allocation",
+      "live_execution_allowed": false,
+      "niche_id": null,
+      "objective": "Evaluate capital outcomes on paper only; never execute live orders.",
+      "owner_vault_touched": false,
+      "system_prepared": [
+        "Backtest, paper-simulation, and capital-allocation models",
+        "Modeled net units for every paper strategy",
+        "Risk-limit and approval checklist"
+      ],
+      "title": "Capital and trading research allocation"
+    }
+  ]
+}
