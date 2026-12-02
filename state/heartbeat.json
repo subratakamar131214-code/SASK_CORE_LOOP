@@ -1,17 +1,18 @@
 {
   "alerts_recorded": 2,
-  "alerts_suppressed": 0,
+  "alerts_suppressed": 1,
   "chain_valid": true,
-  "checked_at": "2026-12-01T08:02:57Z",
+  "checked_at": "2026-12-02T09:41:35Z",
   "healthy": false,
   "last": {
     "cycle": "2026-12-01T01:28:08Z",
-    "heartbeat": "2026-11-30T17:41:51Z",
+    "heartbeat": "2026-12-01T08:02:57Z",
     "swarm": null,
     "upgrade": "2026-11-30T12:32:22Z"
   },
   "stale": [
     "required workflow has no recorded run: revenue-cycle.yml",
+    "cycle heartbeat is stale (26h limit)",
     "heartbeat heartbeat is stale (8h limit)"
   ],
   "status": "stale",
