@@ -26,7 +26,7 @@
 
 ## Notes
 
-Prepared at 2026-11-30T12:32:22Z. Automated sending is disabled by invariant (auto_send_enabled=false).
+Prepared at 2026-12-07T12:18:20Z. Automated sending is disabled by invariant (auto_send_enabled=false).
 
 Niche: openapi-schema-migrator. Product: sask-openapi-migrator. Bottleneck: API teams break downstream consumers during schema releases and cannot prove compatibility before shipping.. Budget owner: API platform or integration engineering lead. Reliability rationale: A missed breaking change causes recurring integration incidents and customer escalations, so compatibility checks must run on every release..
 

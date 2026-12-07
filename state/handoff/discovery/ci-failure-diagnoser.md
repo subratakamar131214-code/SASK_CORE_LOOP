@@ -26,7 +26,7 @@
 
 ## Notes
 
-Prepared at 2026-11-30T12:32:22Z. Automated sending is disabled by invariant (auto_send_enabled=false).
+Prepared at 2026-12-07T12:18:20Z. Automated sending is disabled by invariant (auto_send_enabled=false).
 
 Niche: ci-failure-diagnoser. Product: sask-ci-diagnoser. Bottleneck: Release engineering loses hours every week triaging red pipelines by hand, which blocks deploys and hides the real failing dependency.. Budget owner: Platform or release engineering manager. Reliability rationale: Each recurring outage burns paid on-call time and risks missed delivery commitments, so teams pay for consistent diagnosis on every failure..
 

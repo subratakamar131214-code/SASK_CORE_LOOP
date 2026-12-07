@@ -30,6 +30,6 @@
 
 ## Brief
 
-Prepared 2026-11-30T12:32:23Z for SASK_CORE_LOOP. Bounties provide an explicit demand and reward signal with one-off payout.
+Prepared 2026-12-07T12:18:21Z for SASK_CORE_LOOP. Bounties provide an explicit demand and reward signal with one-off payout.
 
 Scope: Release engineering loses hours every week triaging red pipelines by hand, which blocks deploys and hides the real failing dependency.. Estimated effort: 4.6 engineering hours (planning estimate, not a commitment). Modeled channel units: 0.364. Composite 0.609; demand 0; matched hints: none. Simulated ranking only.

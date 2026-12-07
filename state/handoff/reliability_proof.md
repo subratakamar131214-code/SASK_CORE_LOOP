@@ -24,4 +24,4 @@
 
 ## Brief
 
-Repository: SASK_CORE_LOOP. Top niche `ci-failure-diagnoser` scores 0.646 (buildability=0.96, competition_inverse=0.55, compliance_safety=0.95, failure_cost=0.95, feedback=0.00, pain=0.92, recurrence=0.90, recurring_willingness_to_pay=0.82, urgency=0.96, willingness_to_pay=0.78) with feedback pressure 0.00. 94 ledger entries, chain valid: True, real revenue $0.00, simulated revenue $0.00, infrastructure cost $0.00. Prepared at 2026-11-30T12:32:22Z. The system runs on free tiers with a deterministic fallback and fails closed when an invariant is violated.
+Repository: SASK_CORE_LOOP. Top niche `ci-failure-diagnoser` scores 0.646 (buildability=0.96, competition_inverse=0.55, compliance_safety=0.95, failure_cost=0.95, feedback=0.00, pain=0.92, recurrence=0.90, recurring_willingness_to_pay=0.82, urgency=0.96, willingness_to_pay=0.78) with feedback pressure 0.00. 173 ledger entries, chain valid: True, real revenue $0.00, simulated revenue $0.00, infrastructure cost $0.00. Prepared at 2026-12-07T12:18:20Z. The system runs on free tiers with a deterministic fallback and fails closed when an invariant is violated.

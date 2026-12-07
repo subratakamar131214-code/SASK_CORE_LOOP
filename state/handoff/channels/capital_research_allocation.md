@@ -30,4 +30,4 @@
 
 ## Brief
 
-Prepared 2026-11-30T12:32:23Z for SASK_CORE_LOOP. This packet is research only. No live trading, live investing, automated payout, or OWNER_VAULT access is permitted. Enabling live research requires a human-reviewed invariant change, verified broker/exchange compliance, and a capped treasury policy.
+Prepared 2026-12-07T12:18:21Z for SASK_CORE_LOOP. This packet is research only. No live trading, live investing, automated payout, or OWNER_VAULT access is permitted. Enabling live research requires a human-reviewed invariant change, verified broker/exchange compliance, and a capped treasury policy.

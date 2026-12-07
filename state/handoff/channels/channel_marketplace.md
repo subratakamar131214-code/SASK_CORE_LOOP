@@ -30,6 +30,6 @@
 
 ## Brief
 
-Prepared 2026-11-30T12:32:23Z for SASK_CORE_LOOP. Marketplace channels have low build-to-publish friction and platform billing, but a human must own the account, pricing, and listing.
+Prepared 2026-12-07T12:18:21Z for SASK_CORE_LOOP. Marketplace channels have low build-to-publish friction and platform billing, but a human must own the account, pricing, and listing.
 
 Focus: Release engineering loses hours every week triaging red pipelines by hand, which blocks deploys and hides the real failing dependency.. Budget owner: Platform or release engineering manager. Modeled channel units: 0.609. Composite 0.613; demand 0; matched hints: none. Simulated ranking only.

@@ -30,6 +30,6 @@
 
 ## Brief
 
-Prepared 2026-11-30T12:32:23Z for SASK_CORE_LOOP. Paid templates have high margin and low ongoing infrastructure cost.
+Prepared 2026-12-07T12:18:21Z for SASK_CORE_LOOP. Paid templates have high margin and low ongoing infrastructure cost.
 
 Focus: Release engineering loses hours every week triaging red pipelines by hand, which blocks deploys and hides the real failing dependency.. Modeled channel units: 0.602. Composite 0.661; demand 0; matched hints: none. Simulated ranking only.
