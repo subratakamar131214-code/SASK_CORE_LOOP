@@ -1,0 +1,15 @@
+{
+  "archive": "dist/openapi-schema-migrator/sask-openapi-migrator-0.1.0.zip",
+  "archive_sha256": "c82075a59a5b8a3ba3546a5b1c20d52a737e2bae85f7d95481c934e5a21e921e",
+  "build_digest": "deb0af922cc133aa6d4d437c0801ede312b8861b20f50ae8b2bcf5e519a0d02a",
+  "created_at": "2026-12-09T10:25:06Z",
+  "landing_page": "dist/site/openapi-schema-migrator/index.html",
+  "niche_id": "openapi-schema-migrator",
+  "notes": "Deterministic state release (offline): summarize verified maintenance changes, sanitized telemetry counts, and known limitations. This release makes no financial promises.\n\nOffline fallback digest: de073efa1611. No cloud endpoint was contacted.",
+  "product_name": "sask-openapi-migrator",
+  "published_url": null,
+  "release_id": "rel-45cbd6aa2678",
+  "status": "prepared",
+  "tag": "v0.1.0-openapi-schema-migrator",
+  "version": "0.1.0"
+}
