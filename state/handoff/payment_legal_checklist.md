@@ -27,4 +27,4 @@
 
 ## Brief
 
-Prepared at 2026-12-07T12:18:20Z. These steps are human-owned by invariant. The system never creates payment credentials, automates payouts, or handles bank/tax data.
+Prepared at 2026-12-14T18:06:56Z. These steps are human-owned by invariant. The system never creates payment credentials, automates payouts, or handles bank/tax data.
