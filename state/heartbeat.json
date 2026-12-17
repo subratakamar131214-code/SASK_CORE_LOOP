@@ -1,17 +1,18 @@
 {
   "alerts_recorded": 1,
-  "alerts_suppressed": 0,
+  "alerts_suppressed": 1,
   "chain_valid": true,
-  "checked_at": "2026-12-17T03:47:48Z",
+  "checked_at": "2026-12-17T12:01:50Z",
   "healthy": false,
   "last": {
-    "cycle": "2026-12-16T20:53:49Z",
-    "heartbeat": "2026-12-16T20:31:58Z",
+    "cycle": "2026-12-17T05:08:19Z",
+    "heartbeat": "2026-12-17T03:47:48Z",
     "swarm": null,
     "upgrade": "2026-12-14T18:06:55Z"
   },
   "stale": [
-    "required workflow has no recorded run: revenue-cycle.yml"
+    "required workflow has no recorded run: revenue-cycle.yml",
+    "heartbeat heartbeat is stale (8h limit)"
   ],
   "status": "stale",
   "workflow_file": "heartbeat-immortality.yml"
