@@ -1,0 +1,15 @@
+{
+  "archive": "dist/ci-failure-diagnoser/sask-ci-diagnoser-0.1.0.zip",
+  "archive_sha256": "cbb96593db9c2c0dace64fe5787909c2f87484e3aad3e6d5db58b095aacfa7a0",
+  "build_digest": "28b4dcacbc07c45c12211374dc82eb057979d0ca5ce7289dcc5f3f375fa7b45d",
+  "created_at": "2026-12-18T17:30:37Z",
+  "landing_page": "dist/site/ci-failure-diagnoser/index.html",
+  "niche_id": "ci-failure-diagnoser",
+  "notes": "Deterministic state release (offline): summarize verified maintenance changes, sanitized telemetry counts, and known limitations. This release makes no financial promises.\n\nOffline fallback digest: 0dba887a1468. No cloud endpoint was contacted.",
+  "product_name": "sask-ci-diagnoser",
+  "published_url": null,
+  "release_id": "rel-19d8aec196ea",
+  "status": "prepared",
+  "tag": "v0.1.0-ci-failure-diagnoser",
+  "version": "0.1.0"
+}
