@@ -1,12 +1,12 @@
 {
-  "alerts_recorded": 1,
-  "alerts_suppressed": 1,
+  "alerts_recorded": 0,
+  "alerts_suppressed": 2,
   "chain_valid": true,
-  "checked_at": "2026-12-23T12:50:34Z",
+  "checked_at": "2026-12-23T22:23:29Z",
   "healthy": false,
   "last": {
-    "cycle": "2026-12-23T05:20:44Z",
-    "heartbeat": "2026-12-23T03:54:52Z",
+    "cycle": "2026-12-23T18:48:50Z",
+    "heartbeat": "2026-12-23T12:50:34Z",
     "swarm": null,
     "upgrade": "2026-12-21T09:51:26Z"
   },
