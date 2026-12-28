@@ -24,7 +24,6 @@
 
 ## Brief
 
-Repository: SASK_CORE_LOOP. Prepared at 2026-12-21T09:51:27Z.
+Repository: SASK_CORE_LOOP. Prepared at 2026-12-28T10:31:20Z.
 
 - `ci-failure-diagnoser`: total 0.646, evidence none
-- `openapi-schema-migrator`: total 0.581, evidence none

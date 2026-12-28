@@ -4,10 +4,10 @@
     {
       "action": "keep",
       "asset_id": "ci-failure-diagnoser",
-      "reason": "asset is too young to judge",
+      "reason": "within the grace window; collecting pull signals",
       "signals": {
         "adoption": 0.0,
-        "age_days": 26.716,
+        "age_days": 33.744,
         "clones": 0,
         "consecutive_zero_cycles": 0,
         "conversions": 0,
@@ -20,14 +20,14 @@
       }
     },
     {
-      "action": "keep",
+      "action": "sunset",
       "asset_id": "openapi-schema-migrator",
-      "reason": "asset is too young to judge",
+      "reason": "no real pull and the asset missed its sunset window",
       "signals": {
         "adoption": 0.0,
-        "age_days": 26.716,
+        "age_days": 33.744,
         "clones": 0,
-        "consecutive_zero_cycles": 41,
+        "consecutive_zero_cycles": 55,
         "conversions": 0,
         "feedback_items": 0,
         "issues": 0,
@@ -40,6 +40,8 @@
   ],
   "paused": [],
   "schema_version": 1,
-  "sunset": [],
-  "updated_at": "2026-12-21T09:51:26Z"
+  "sunset": [
+    "openapi-schema-migrator"
+  ],
+  "updated_at": "2026-12-28T10:31:20Z"
 }

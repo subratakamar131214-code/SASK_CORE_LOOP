@@ -1,0 +1,18 @@
+{
+  "action": "sunset",
+  "asset_id": "openapi-schema-migrator",
+  "reason": "no real pull and the asset missed its sunset window",
+  "signals": {
+    "adoption": 0.0,
+    "age_days": 33.744,
+    "clones": 0,
+    "consecutive_zero_cycles": 55,
+    "conversions": 0,
+    "feedback_items": 0,
+    "issues": 0,
+    "real_revenue_usd": 0.0,
+    "repeat_usage": 0,
+    "stale_days": 0.0,
+    "stars": 0
+  }
+}
