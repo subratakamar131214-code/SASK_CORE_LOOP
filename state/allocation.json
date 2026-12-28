@@ -1,7 +1,6 @@
 {
   "effort_shares": {
-    "ci-failure-diagnoser": 0.5265645371577574,
-    "openapi-schema-migrator": 0.47343546284224247
+    "ci-failure-diagnoser": 1.0
   },
   "money_allocation_usd": 0.0,
   "previous_state": "VALIDATE",
