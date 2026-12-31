@@ -50,7 +50,15 @@ def write_packet(
     staging = staging_dir(root)
     staging.mkdir(parents=True, exist_ok=True)
     stamp = utc_now().strftime("%Y%m%dT%H%M%SZ")
-    message_id = f"{stamp}_{pillar_id}_{target_version}"
+    base_id = f"{stamp}_{pillar_id}_{target_version}"
+    message_id = base_id
+    counter = 2
+    while (
+        (staging / f"{message_id}.json").exists()
+        or (staging / f"{message_id}.md").exists()
+    ):
+        message_id = f"{base_id}_{counter}"
+        counter += 1
     packet: dict[str, Any] = {
         "message_id": message_id,
         "pillar_id": pillar_id,

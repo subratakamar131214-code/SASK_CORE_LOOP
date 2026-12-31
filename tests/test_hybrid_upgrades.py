@@ -101,7 +101,7 @@ def system_config():
 def _auto_spec() -> UpgradeSpec:
     return UpgradeSpec(
         target_version="1.1.0",
-        param_overrides={"weight": 0.126},
+        param_overrides={"weight": 0.10},
         reason="bounded weight tuning from non-sensitive telemetry",
         requires_verification=True,
     )

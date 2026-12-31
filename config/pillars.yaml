@@ -35,7 +35,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.120
+    weight: 0.095238
     thresholds:
       estimated_build_cost_usd_max: 0.0
       free_tier_api_cost_max_usd: 0.0
@@ -59,7 +59,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.120
+    weight: 0.095238
     thresholds:
       distribution_hooks_required: true
       vague_social_media_only: false
@@ -80,7 +80,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.120
+    weight: 0.095238
     thresholds:
       problem_statement_min_chars: 40
       proof_criteria_required: true
@@ -102,7 +102,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.120
+    weight: 0.095238
     thresholds:
       requirement_match_min: 0.85
       edge_case_coverage_required: true
@@ -127,7 +127,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.100
+    weight: 0.079365
     thresholds:
       channel_count_min: 1
       open_core_paid_boundary_required: true
@@ -150,7 +150,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.080
+    weight: 0.063492
     thresholds:
       real_options_map_required: true
       fallback_variants_required: true
@@ -174,7 +174,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.080
+    weight: 0.063492
     thresholds:
       inbound_funnel_routes_required: true
       outbound_funnel_routes_required: true
@@ -196,7 +196,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.040
+    weight: 0.031746
     thresholds:
       contributor_incentives_required: true
       small_contributor_hooks_required: true
@@ -218,7 +218,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.080
+    weight: 0.063492
     thresholds:
       repeat_usage_hooks_required: true
       onboarding_speed_days_max: 14.0
@@ -241,7 +241,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: true
-    weight: 0.060
+    weight: 0.047619
     thresholds:
       synergy_required: true
       risk_acceptable: true
@@ -265,7 +265,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.060
+    weight: 0.047619
     thresholds:
       idempotency_required: true
       workflow_concurrency_safety_required: true
@@ -290,7 +290,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.050
+    weight: 0.039683
     thresholds:
       non_sensitive_telemetry_only: true
       drift_detection_required: true
@@ -313,7 +313,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: true
-    weight: 0.050
+    weight: 0.039683
     thresholds:
       secret_redaction_required: true
       license_allowlist_required: true
@@ -339,7 +339,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.040
+    weight: 0.031746
     thresholds:
       referral_loop_required: true
       shareable_proof_artifact_required: true
@@ -361,10 +361,10 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: false
-    weight: 0.040
+    weight: 0.031746
     thresholds:
       partnership_leverage_required: true
-      concrete_leverage_hooks: false
+      concrete_leverage_hooks: true
       partner_economics_required: true
       license_terms_required_if_new_ip: true
     active_mechanism: leverage_levers_v1
@@ -383,7 +383,7 @@ pillars:
     state: unlocked
     capital_required_usd: 0.0
     hard_invariant_locked: true
-    weight: 0.030
+    weight: 0.02381
     thresholds:
       tax_jurisdiction_optimization_required: true
       appropriate_entity_form_required: true
@@ -406,7 +406,7 @@ pillars:
     state: locked
     capital_required_usd: 750.0
     hard_invariant_locked: true
-    weight: 0.030
+    weight: 0.02381
     thresholds:
       treasury_threshold_usd_1: 250.0
       treasury_threshold_usd_2: 500.0
@@ -429,7 +429,7 @@ pillars:
     state: locked
     capital_required_usd: 1000.0
     hard_invariant_locked: false
-    weight: 0.020
+    weight: 0.015873
     thresholds:
       treasury_threshold_usd: 1000.0
       capped_asymmetric_experiment_available: true
@@ -452,7 +452,7 @@ pillars:
     state: locked
     capital_required_usd: 1000.0
     hard_invariant_locked: true
-    weight: 0.020
+    weight: 0.015872
     thresholds:
       treasury_threshold_usd: 1000.0
       capped_asymmetric_experiment_available: true

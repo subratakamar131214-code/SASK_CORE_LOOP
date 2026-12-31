@@ -74,6 +74,7 @@ from src.ops.gh import GitHubClient
 from src.ops.heartbeat import HeartbeatCheck, HeartbeatMonitor
 from src.ops.release import ReleaseManager, ReleaseManifest
 from src.pillars import approval_queue, gmail_notifier
+from src.pillars.defect_router import DefectRouter
 from src.pillars.registry import PillarRegistry
 from src.pillars.unlock_manager import regime_status
 from src.sensors.channel_sensors import (
@@ -1030,6 +1031,15 @@ def run_list_pending_approvals(ctx: Context) -> JsonObject:
     }
 
 
+def run_insider(ctx: Context) -> JsonObject:
+    registry = PillarRegistry.load(ctx.root / "config" / "pillars.yaml")
+    router = DefectRouter(ctx.runtime_root)
+    result = router.run_closed_loop(registry, [], [], dry_run=ctx.dry_run)
+    payload = cast(JsonObject, result)
+    ctx.store.write_json("insider", payload)
+    return payload
+
+
 def run_dispatch_pending_approvals(ctx: Context) -> JsonObject:
     packets = approval_queue.list_pending(ctx.root)
     results: list[JsonObject] = []
@@ -1186,6 +1196,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="print 19-pillar unlock regime status",
     )
     parser.add_argument(
+        "--run-insider",
+        action="store_true",
+        help="run the real-time system insider and surgical defect router",
+    )
+    parser.add_argument(
         "--list-pending-approvals",
         action="store_true",
         help="list pending human-approval packets in the staging directory",
@@ -1246,6 +1261,8 @@ def main(argv: list[str] | None = None) -> int:
             )
         if args.pillar_status:
             results["pillars"] = run_pillar_status(ctx)
+        if args.run_insider:
+            results["insider"] = run_insider(ctx)
         if args.list_pending_approvals:
             results["pending_approvals"] = run_list_pending_approvals(ctx)
         if args.dispatch_pending_approvals:
@@ -1263,6 +1280,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.max_outcome_plan,
                 args.ingest_pain,
                 args.pillar_status,
+                args.run_insider,
                 args.list_pending_approvals,
                 args.dispatch_pending_approvals,
             )

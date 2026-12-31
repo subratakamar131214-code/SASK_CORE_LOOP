@@ -117,6 +117,36 @@ class PillarRegistry:
     def active_pillars(self) -> list[str]:
         return [p["id"] for p in self._pillars if p.get("enabled")]
 
+    def normalize_weights(self) -> bool:
+        """Normalize pillar weights to sum to 1.0 in memory.
+
+        Returns True when any weight changed. Used by the surgical defect
+        router to repair weight drift without touching live config on disk.
+        """
+        weights: list[float] = []
+        for pillar in self._pillars:
+            raw = pillar.get("weight", 0.0)
+            if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+                return False
+            numeric = float(raw)
+            if numeric <= 0.0:
+                return False
+            weights.append(numeric)
+        total = sum(weights)
+        if total <= 0.0:
+            return False
+        changed = abs(total - 1.0) > 1e-9
+        normalized = [round(weight / total, 6) for weight in weights]
+        drift = round(1.0 - sum(normalized), 6)
+        if drift != 0.0 and normalized:
+            normalized[-1] = round(normalized[-1] + drift, 6)
+        for pillar, weight in zip(self._pillars, normalized, strict=False):
+            pillar["weight"] = weight
+            pid = str(pillar.get("id", ""))
+            if pid in self._pillars_by_id_map:
+                self._pillars_by_id_map[pid]["weight"] = weight
+        return changed
+
     def evaluate_all(self, ctx: PillarContext) -> list[PillarResult]:
         results: list[PillarResult] = []
         for mechanism in self._mechanisms:

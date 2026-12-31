@@ -7,6 +7,7 @@ from src.pillars import (
     base,
     capital_treasury_allocation,
     communication,
+    defect_router,
     distribution_sales,
     economics,
     gmail_notifier,
@@ -24,10 +25,13 @@ from src.pillars import (
     retention_productization,
     risk_compliance_legal_shield,
     synergy_risk_compliance_legal_shield,
+    system_insider,
     tax_jurisdiction_optimization,
     technical,
     unlock_manager,
 )
+from src.pillars.defect_router import DefectRouter
+from src.pillars.system_insider import DefectSignal, SystemInsider
 
 __all__ = [
     "approval_queue",
@@ -55,6 +59,11 @@ __all__ = [
     "synergy_risk_compliance_legal_shield",
     "gmail_notifier",
     "hybrid_upgrader",
+    "system_insider",
+    "defect_router",
+    "DefectSignal",
+    "SystemInsider",
+    "DefectRouter",
 ]
 
 __all_types__ = [
