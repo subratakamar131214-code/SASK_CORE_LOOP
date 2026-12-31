@@ -1,4 +1,4 @@
-# mypy: disallow-untyped-defs=False, disallow-incomplete-defs=False, disallow-untyped-calls=False, warn-return-any=False
+# mypy: disallow-untyped-defs=False
 """Verification for the 19-pillar hybrid upgrade engine.
 
 Covers:
