@@ -6,7 +6,13 @@ default_currency: USD
 hybrid_upgrade_policy:
   staging_dir: "pillars_upgrade_human_approved_messages"
   max_delta_pct: 0.15
-  human_approval_required_pillars: []
+  human_approval_required_pillars:
+    - risk_compliance_legal_shield
+    - synergy_risk_compliance_legal_shield
+    - tax_jurisdiction_optimization
+    - capital_treasury_allocation
+    - arbitrage_market_inefficiency
+    - pricing_packaging_monetization
   human_approval_required_fields:
     - hard_invariant_locked
     - live_trading_enabled

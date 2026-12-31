@@ -31,6 +31,10 @@ dist/
 *.tar.gz
 *.zip
 
+# === Runtime pillar approval packets (generated at runtime; must stay secret-free) ===
+pillars_upgrade_human_approved_messages/*
+!pillars_upgrade_human_approved_messages/.gitkeep
+
 # === Raw feedback: may contain PII, never commit ===
 inbox/*
 !inbox/README.md

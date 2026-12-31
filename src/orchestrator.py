@@ -73,6 +73,9 @@ from src.ledger.ledger import Ledger, LedgerSummary
 from src.ops.gh import GitHubClient
 from src.ops.heartbeat import HeartbeatCheck, HeartbeatMonitor
 from src.ops.release import ReleaseManager, ReleaseManifest
+from src.pillars import approval_queue, gmail_notifier
+from src.pillars.registry import PillarRegistry
+from src.pillars.unlock_manager import regime_status
 from src.sensors.channel_sensors import (
     ChannelOpportunity,
     ChannelSensor,
@@ -989,6 +992,86 @@ def run_max_outcome_plan(ctx: Context, feedback_paths: list[str]) -> JsonObject:
     return payload
 
 
+def _settled_treasury_usd(ctx: Context) -> float:
+    summary: LedgerSummary = ctx.ledger.summary(strict=False)
+    return max(0.0, summary.real_revenue_usd - summary.cost_usd)
+
+
+def run_pillar_status(ctx: Context) -> JsonObject:
+    registry = PillarRegistry.load(ctx.root / "config" / "pillars.yaml")
+    treasury = _settled_treasury_usd(ctx)
+    regime = cast(JsonObject, regime_status(registry, treasury, ctx.guard))
+    snapshot = cast(JsonObject, registry.status_report(treasury, ctx.guard))
+    return {
+        "total_pillars": snapshot["total_pillars"],
+        "hard_locked_count": snapshot["hard_locked_count"],
+        "settled_treasury_usd": regime["settled_treasury_usd"],
+        "unlocked_pillars": regime["unlocked_pillars"],
+        "locked_pillars": regime["locked_pillars"],
+        "unlock_transitions": regime["unlock_transitions"],
+        "hard_invariants_unchanged": regime["hard_invariants_unchanged"],
+        "pillars": snapshot["pillars"],
+    }
+
+
+def run_list_pending_approvals(ctx: Context) -> JsonObject:
+    packets = approval_queue.list_pending(ctx.root)
+    pending = [
+        packet
+        for packet in packets
+        if str(packet.get("status", approval_queue.STATUS_PENDING))
+        == approval_queue.STATUS_PENDING
+    ]
+    return {
+        "staging_dir": str(approval_queue.staging_dir(ctx.root)),
+        "total_packets": len(packets),
+        "pending_count": len(pending),
+        "pending": cast(JsonValue, packets),
+    }
+
+
+def run_dispatch_pending_approvals(ctx: Context) -> JsonObject:
+    packets = approval_queue.list_pending(ctx.root)
+    results: list[JsonObject] = []
+    for packet in packets:
+        if str(packet.get("status", approval_queue.STATUS_PENDING)) != (
+            approval_queue.STATUS_PENDING
+        ):
+            continue
+        message_id = str(packet.get("message_id", ""))
+        pillar_id = str(packet.get("pillar_id", ""))
+        target_version = str(packet.get("target_version", ""))
+        reasons = packet.get("reasons", [])
+        reason_text = "; ".join(str(item) for item in reasons) if isinstance(reasons, list) else ""
+        body = (
+            f"Pillar: {pillar_id}\n"
+            f"Target version: {target_version}\n"
+            f"Reasons: {reason_text}\n"
+            f"Message ID: {message_id}\n"
+        )
+        dispatch_result = gmail_notifier.dispatch(
+            to_address=os.environ.get("OWNER_GMAIL_ADDRESS"),
+            subject=f"Pillar upgrade approval: {pillar_id} {target_version}",
+            body=body,
+            dry_run=ctx.dry_run,
+            message_id=message_id,
+            root=ctx.root,
+        )
+        results.append(
+            {
+                "message_id": message_id,
+                "pillar_id": pillar_id,
+                "sent": bool(dispatch_result.get("sent", False)),
+                "mode": str(dispatch_result.get("mode", "none")),
+            }
+        )
+    return {
+        "staging_dir": str(approval_queue.staging_dir(ctx.root)),
+        "dispatched_count": len(results),
+        "results": cast(JsonValue, results),
+    }
+
+
 def status_report(ctx: Context) -> JsonObject:
     summary: LedgerSummary = ctx.ledger.summary(strict=False)
     heartbeat: HeartbeatCheck = HeartbeatMonitor(
@@ -1097,6 +1180,21 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="simulate paper-only outcomes and prepare channel handoff packets",
     )
+    parser.add_argument(
+        "--pillar-status",
+        action="store_true",
+        help="print 19-pillar unlock regime status",
+    )
+    parser.add_argument(
+        "--list-pending-approvals",
+        action="store_true",
+        help="list pending human-approval packets in the staging directory",
+    )
+    parser.add_argument(
+        "--dispatch-pending-approvals",
+        action="store_true",
+        help="dispatch pending approval packets via Gmail (safe fallback without credentials)",
+    )
     parser.add_argument("--status", action="store_true", help="print system status")
     parser.add_argument("--online", action="store_true", help="allow free-tier network APIs")
     parser.add_argument("--offline", action="store_true", help="force deterministic fallback")
@@ -1146,6 +1244,12 @@ def main(argv: list[str] | None = None) -> int:
             results["outcome_plan"] = run_max_outcome_plan(
                 ctx, list(args.feedback)
             )
+        if args.pillar_status:
+            results["pillars"] = run_pillar_status(ctx)
+        if args.list_pending_approvals:
+            results["pending_approvals"] = run_list_pending_approvals(ctx)
+        if args.dispatch_pending_approvals:
+            results["dispatch_approvals"] = run_dispatch_pending_approvals(ctx)
         if args.status or not any(
             (
                 args.cycle,
@@ -1158,6 +1262,9 @@ def main(argv: list[str] | None = None) -> int:
                 args.scan_channels,
                 args.max_outcome_plan,
                 args.ingest_pain,
+                args.pillar_status,
+                args.list_pending_approvals,
+                args.dispatch_pending_approvals,
             )
         ):
             results["status"] = status_report(ctx)

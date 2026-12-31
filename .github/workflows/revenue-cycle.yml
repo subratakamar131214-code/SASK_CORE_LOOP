@@ -55,6 +55,8 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS }}
+          GMAIL_SMTP_APP_PASSWORD: ${{ secrets.GMAIL_SMTP_APP_PASSWORD }}
           SASK_ALLOW_NETWORK: ${{ (secrets.GROQ_API_KEY != '' || secrets.GEMINI_API_KEY != '') && '1' || '0' }}
         run: |
           if [[ "${{ inputs.dry_run }}" == "true" ]]; then
