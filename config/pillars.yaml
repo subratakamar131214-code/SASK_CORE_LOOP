@@ -1,0 +1,462 @@
+schema_version: "1.0.0"
+registry_version: "2.0.0"
+updated_at_utc: "2026-12-29T00:00:00+00:00"
+default_currency: USD
+
+hybrid_upgrade_policy:
+  staging_dir: "pillars_upgrade_human_approved_messages"
+  max_delta_pct: 0.15
+  human_approval_required_pillars: []
+  human_approval_required_fields:
+    - hard_invariant_locked
+    - live_trading_enabled
+    - live_investing_enabled
+    - owner_vault_usd
+    - capital_required_usd
+    - unlock_mode
+  email_delivery:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    mode: "dry_run_queue"
+
+pillars:
+  - id: economics
+    display_name: Economics
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.120
+    thresholds:
+      estimated_build_cost_usd_max: 0.0
+      free_tier_api_cost_max_usd: 0.0
+      gross_margin_estimate_min: 0.5
+      time_to_first_dollar_days_max: 90.0
+      willingness_to_pay_min: 0.5
+    active_mechanism: unit_economics_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: marketing
+    display_name: Marketing
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.120
+    thresholds:
+      distribution_hooks_required: true
+      vague_social_media_only: false
+      concrete_search_intent_required: true
+    active_mechanism: exact_buyer_reach_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+    upgrade_history: []
+
+  - id: communication
+    display_name: Communication
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.120
+    thresholds:
+      problem_statement_min_chars: 40
+      proof_criteria_required: true
+      explicit_scope_boundaries_required: true
+      zero_hype_required: true
+    active_mechanism: clarity_and_scope_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+    upgrade_history: []
+
+  - id: technical
+    display_name: Technical Excellence
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.120
+    thresholds:
+      requirement_match_min: 0.85
+      edge_case_coverage_required: true
+      determinism_required: true
+      size_limit_mb_max: 50.0
+      latency_ms_max: 2000.0
+      secret_hygiene_required: true
+      test_lint_type_readiness_required: true
+    active_mechanism: perfection_rubric_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+    upgrade_history: []
+
+  - id: pricing_packaging_monetization
+    display_name: Pricing, Packaging & Monetization
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.100
+    thresholds:
+      channel_count_min: 1
+      open_core_paid_boundary_required: true
+      value_anchor_required: true
+      checkout_handoff_friction_checklist_required: true
+    active_mechanism: pricing_architecture_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: options
+    display_name: Options & Flexibility Envelope
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.080
+    thresholds:
+      real_options_map_required: true
+      fallback_variants_required: true
+      sequencing_by_risk_required: true
+      cost_of_changing_minds_required: true
+      no_pacing_theater_required: true
+    active_mechanism: optionality_envelope_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: distribution_sales
+    display_name: Distribution & Sales
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.080
+    thresholds:
+      inbound_funnel_routes_required: true
+      outbound_funnel_routes_required: true
+      channel_conversion_readiness_required: true
+    active_mechanism: funnel_routing_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: organizational_network_decentralization
+    display_name: Organizational Network Effects & Decentralization
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.040
+    thresholds:
+      contributor_incentives_required: true
+      small_contributor_hooks_required: true
+      distributed_ops_readiness_required: true
+      governance_handover_readiness_required: true
+    active_mechanism: network_decentralization_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+    upgrade_history: []
+
+  - id: retention_productization
+    display_name: Retention & Productization
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.080
+    thresholds:
+      repeat_usage_hooks_required: true
+      onboarding_speed_days_max: 14.0
+      changelog_completeness_required: true
+      churn_risk_flags_required: true
+    active_mechanism: repeat_usage_hooks_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: synergy_risk_compliance_legal_shield
+    display_name: Synergy, Risk, Compliance & Legal Shield
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: true
+    weight: 0.060
+    thresholds:
+      synergy_required: true
+      risk_acceptable: true
+      compliance_check_required: true
+      legal_check_required: true
+      no_owner_vault_access_required: true
+    active_mechanism: legal_shield_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: operations_automation
+    display_name: Operations & Automation
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.060
+    thresholds:
+      idempotency_required: true
+      workflow_concurrency_safety_required: true
+      retry_backoff_max_seconds: 20.0
+      deterministic_fallback_required: true
+      heartbeat_inactivity_days_max: 60.0
+      backtrack_budget_max_seconds: 300.0
+    active_mechanism: automation_hygiene_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: intelligence_telemetry
+    display_name: Intelligence & Telemetry
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.050
+    thresholds:
+      non_sensitive_telemetry_only: true
+      drift_detection_required: true
+      experiment_tracking_required: true
+      surgical_upgrade_signals_required: true
+    active_mechanism: telemetry_drift_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: risk_compliance_legal_shield
+    display_name: Risk, Compliance & Legal Shield
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: true
+    weight: 0.050
+    thresholds:
+      secret_redaction_required: true
+      license_allowlist_required: true
+      platform_tos_compliance_required: true
+      owner_vault_isolation_required: true
+      live_trading_enabled_must_be_false: true
+      live_investing_enabled_must_be_false: true
+      guardian_payout_gating_required: true
+    active_mechanism: risk_shield_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: network_effects_virality
+    display_name: Network Effects & Virality
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.040
+    thresholds:
+      referral_loop_required: true
+      shareable_proof_artifact_required: true
+      integration_surface_area_required: true
+      contributor_compounding_hooks_required: true
+    active_mechanism: viral_hooks_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+    upgrade_history: []
+
+  - id: leverage_partnerships_ip
+    display_name: Leverage, Partnerships, IP & Licensing
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: false
+    weight: 0.040
+    thresholds:
+      partnership_leverage_required: true
+      concrete_leverage_hooks: false
+      partner_economics_required: true
+      license_terms_required_if_new_ip: true
+    active_mechanism: leverage_levers_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+    upgrade_history: []
+
+  - id: tax_jurisdiction_optimization
+    display_name: Tax & Jurisdiction Optimization
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: immediate
+    state: unlocked
+    capital_required_usd: 0.0
+    hard_invariant_locked: true
+    weight: 0.030
+    thresholds:
+      tax_jurisdiction_optimization_required: true
+      appropriate_entity_form_required: true
+      licensing_and_compliance_posture_required: true
+      no_owner_vault_access_required: true
+    active_mechanism: tax_jurisdiction_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: capital_treasury_allocation
+    display_name: Capital Allocation & Treasury Thresholds
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: treasury_gated
+    state: locked
+    capital_required_usd: 750.0
+    hard_invariant_locked: true
+    weight: 0.030
+    thresholds:
+      treasury_threshold_usd_1: 250.0
+      treasury_threshold_usd_2: 500.0
+      treasury_threshold_usd_3: 750.0
+      treasury_threshold_usd_4: 1000.0
+    active_mechanism: capital_treasury_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+      - custom_audit
+      - recurring_saas
+    upgrade_history: []
+
+  - id: optionality_venture_bets
+    display_name: Optionality & Venture Bets
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: treasury_gated
+    state: locked
+    capital_required_usd: 1000.0
+    hard_invariant_locked: false
+    weight: 0.020
+    thresholds:
+      treasury_threshold_usd: 1000.0
+      capped_asymmetric_experiment_available: true
+      grant_experiment_available: true
+      ecosystem_tool_experiment_available: true
+      ip_licensing_experiment_available: true
+      ledger_treasury_cap_gating_required: true
+    active_mechanism: optionality_venture_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+    upgrade_history: []
+
+  - id: arbitrage_market_inefficiency
+    display_name: Arbitrage & Market Inefficiency
+    pillar_version: "1.0.0"
+    enabled: true
+    unlock_mode: treasury_gated
+    state: locked
+    capital_required_usd: 1000.0
+    hard_invariant_locked: true
+    weight: 0.020
+    thresholds:
+      treasury_threshold_usd: 1000.0
+      capped_asymmetric_experiment_available: true
+      grant_experiment_available: true
+      ecosystem_tool_experiment_available: true
+      ip_licensing_experiment_available: true
+      ledger_treasury_cap_gating_required: true
+    active_mechanism: venture_optionality_v1
+    supported_channels:
+      - marketplace
+      - bounty
+      - paid_template
+    upgrade_history: []
