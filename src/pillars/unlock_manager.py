@@ -150,8 +150,6 @@ def apply_auto_unlocks(
         id_value: str = str(row.get("id", ""))
         if id_value not in ids:
             continue
-        if not isinstance(row, dict):
-            continue
         mechanism = registry._by_id.get(id_value)
         if mechanism is None:
             continue
