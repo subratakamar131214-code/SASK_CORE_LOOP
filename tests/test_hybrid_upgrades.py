@@ -537,7 +537,7 @@ class TestMockedSmtpTlsDispatch:
         assert res["mode"] == "smtp_tls"
         mock_server.starttls.assert_called_once()
         mock_server.login.assert_called_once_with(
-            "owner@example.com", "test-password"
+            "owner@example.com", "testpassword"
         )
         assert "test-password" not in json.dumps(res)
         packets = {p["message_id"]: p for p in approval_queue.list_pending(_TEST_ROOT)}
@@ -566,7 +566,8 @@ class TestMockedSmtpTlsDispatch:
                 root=_TEST_ROOT,
             )
         assert res["sent"] is False
-        assert res["mode"] == "smtp_failed"
+        assert res["mode"] == "smtp_error"
+        assert "error" in res
         packets = {p["message_id"]: p for p in approval_queue.list_pending(_TEST_ROOT)}
         assert packets[message_id]["status"] == approval_queue.STATUS_PENDING
 

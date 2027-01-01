@@ -1040,6 +1040,31 @@ def run_insider(ctx: Context) -> JsonObject:
     return payload
 
 
+def run_smtp_smoke_test(ctx: Context) -> JsonObject:
+    """Send one synthetic SMTP connectivity check with zero sensitive data."""
+    subject = "[SASK_CORE_LOOP] Gmail SMTP Connectivity Check"
+    body = (
+        "Synthetic SASK_CORE_LOOP Gmail SMTP connectivity check.\n"
+        "No financial data, no pillar mutation, no secrets.\n"
+    )
+    dispatch_result = gmail_notifier.dispatch(
+        to_address=None,
+        subject=subject,
+        body=body,
+        dry_run=ctx.dry_run,
+        message_id=None,
+    )
+    payload: JsonObject = {
+        "sent": bool(dispatch_result.get("sent", False)),
+        "mode": str(dispatch_result.get("mode", "none")),
+        "subject": subject,
+        "timestamp_utc": str(dispatch_result.get("timestamp_utc", "")),
+    }
+    if "error" in dispatch_result:
+        payload["error"] = str(dispatch_result["error"])
+    return payload
+
+
 def run_dispatch_pending_approvals(ctx: Context) -> JsonObject:
     packets = approval_queue.list_pending(ctx.root)
     results: list[JsonObject] = []
@@ -1210,6 +1235,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="dispatch pending approval packets via Gmail (safe fallback without credentials)",
     )
+    parser.add_argument(
+        "--send-smtp-smoke-test",
+        action="store_true",
+        help="send one synthetic Gmail SMTP connectivity check (safe fallback without credentials)",
+    )
     parser.add_argument("--status", action="store_true", help="print system status")
     parser.add_argument("--online", action="store_true", help="allow free-tier network APIs")
     parser.add_argument("--offline", action="store_true", help="force deterministic fallback")
@@ -1267,6 +1297,8 @@ def main(argv: list[str] | None = None) -> int:
             results["pending_approvals"] = run_list_pending_approvals(ctx)
         if args.dispatch_pending_approvals:
             results["dispatch_approvals"] = run_dispatch_pending_approvals(ctx)
+        if args.send_smtp_smoke_test:
+            results["smtp_smoke_test"] = run_smtp_smoke_test(ctx)
         if args.status or not any(
             (
                 args.cycle,
@@ -1283,6 +1315,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.run_insider,
                 args.list_pending_approvals,
                 args.dispatch_pending_approvals,
+                args.send_smtp_smoke_test,
             )
         ):
             results["status"] = status_report(ctx)

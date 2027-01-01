@@ -8,13 +8,21 @@ fallback when credentials are absent.
 
 from __future__ import annotations
 
+import os
+import smtplib
 from dataclasses import dataclass, field
+from email.message import EmailMessage
 from pathlib import Path
 from typing import Any
 
 from src.core.io import write_json_atomic
 from src.core.timeutil import iso_now
 from src.pillars.base import UpgradeSpec
+from src.pillars.gmail_notifier import (
+    normalize_app_password,
+    normalize_owner_address,
+    sanitize_smtp_error,
+)
 
 
 class Classification:
@@ -122,11 +130,8 @@ def dispatch_approval_email(
         }
     host = smtp_host or "smtp.gmail.com"
     port = int(smtp_port or 587)
-    import os as _os
-    import smtplib as _smtplib
-    from email.message import EmailMessage as _EmailMessage
-    password = _os.environ.get("GMAIL_SMTP_APP_PASSWORD")
-    if password is None:
+    password = normalize_app_password(os.environ.get("GMAIL_SMTP_APP_PASSWORD"))
+    if not password:
         return {
             "pillar_id": pillar_id,
             "classification": classification,
@@ -135,10 +140,12 @@ def dispatch_approval_email(
             "mode": "queued_no_credentials",
             "timestamp_utc": iso_now(),
         }
-    message = _EmailMessage()
+    owner_from = normalize_owner_address(from_address)
+    owner_to = normalize_owner_address(to_address) or owner_from
+    message = EmailMessage()
     message["Subject"] = f"Pillar upgrade approval: {pillar_id}"
-    message["From"] = from_address
-    message["To"] = to_address
+    message["From"] = owner_from
+    message["To"] = owner_to
     message.set_content(
         f"Classification: {classification}\n"
         f"Pillar: {pillar_id}\n"
@@ -146,9 +153,11 @@ def dispatch_approval_email(
         f"Timestamp: {iso_now()}\n"
     )
     try:
-        with _smtplib.SMTP(host, port, timeout=30) as server:
+        with smtplib.SMTP(host, port, timeout=30) as server:
+            server.ehlo()
             server.starttls()
-            server.login(from_address, password)
+            server.ehlo()
+            server.login(owner_from, password)
             server.send_message(message)
         return {
             "pillar_id": pillar_id,
@@ -158,12 +167,13 @@ def dispatch_approval_email(
             "mode": "smtp_tls",
             "timestamp_utc": iso_now(),
         }
-    except Exception:
+    except Exception as exc:  # noqa: BLE001
         return {
             "pillar_id": pillar_id,
             "classification": classification,
             "staging_path": str(staging_path),
             "delivered": False,
-            "mode": "smtp_failed",
+            "mode": "smtp_error",
+            "error": sanitize_smtp_error(exc, owner_from, owner_to, password),
             "timestamp_utc": iso_now(),
         }

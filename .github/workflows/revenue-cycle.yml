@@ -65,6 +65,17 @@ jobs:
             python -m src.orchestrator --cycle
           fi
 
+      - name: Dispatch pending approvals
+        env:
+          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS }}
+          GMAIL_SMTP_APP_PASSWORD: ${{ secrets.GMAIL_SMTP_APP_PASSWORD }}
+        run: |
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+            python -m src.orchestrator --dispatch-pending-approvals --dry-run
+          else
+            python -m src.orchestrator --dispatch-pending-approvals
+          fi
+
       - name: Upload free artifacts
         if: always()
         uses: actions/upload-artifact@v4

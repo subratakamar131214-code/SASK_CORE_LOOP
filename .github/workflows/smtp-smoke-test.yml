@@ -1,0 +1,60 @@
+name: smtp-smoke-test
+
+# Manual, opt-in Gmail SMTP connectivity check. Sends ONE synthetic email with
+# no financial data, no pillar mutation, and no secrets in logs. Secrets are
+# passed only into the Python step env block.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  smtp-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Secret presence check
+        env:
+          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS }}
+          GMAIL_SMTP_APP_PASSWORD: ${{ secrets.GMAIL_SMTP_APP_PASSWORD }}
+        run: |
+          if [[ -n "${OWNER_GMAIL_ADDRESS:-}" ]]; then
+            echo "has_owner_email: true"
+          else
+            echo "has_owner_email: false"
+          fi
+          if [[ -n "${GMAIL_SMTP_APP_PASSWORD:-}" ]]; then
+            echo "has_app_password: true"
+          else
+            echo "has_app_password: false"
+          fi
+
+      - name: Send SMTP smoke test
+        env:
+          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS }}
+          GMAIL_SMTP_APP_PASSWORD: ${{ secrets.GMAIL_SMTP_APP_PASSWORD }}
+        run: python -m src.orchestrator --send-smtp-smoke-test
