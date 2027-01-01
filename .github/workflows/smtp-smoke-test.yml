@@ -39,7 +39,7 @@ jobs:
 
       - name: Secret presence check
         env:
-          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS }}
+          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS || vars.OWNER_GMAIL_ADDRESS }}
           GMAIL_SMTP_APP_PASSWORD: ${{ secrets.GMAIL_SMTP_APP_PASSWORD }}
         run: |
           if [[ -n "${OWNER_GMAIL_ADDRESS:-}" ]]; then
@@ -55,6 +55,6 @@ jobs:
 
       - name: Send SMTP smoke test
         env:
-          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS }}
+          OWNER_GMAIL_ADDRESS: ${{ secrets.OWNER_GMAIL_ADDRESS || vars.OWNER_GMAIL_ADDRESS }}
           GMAIL_SMTP_APP_PASSWORD: ${{ secrets.GMAIL_SMTP_APP_PASSWORD }}
         run: python -m src.orchestrator --send-smtp-smoke-test
