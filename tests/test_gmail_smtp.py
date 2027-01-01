@@ -157,16 +157,16 @@ class TestFallbacksAndSanitizedErrors:
                 root=_TEST_ROOT,
             )
             message_id = str(info["message_id"])
-            password = "testpassword1234"
+            sample_pw = "testpassword1234"
             mock_instance = MagicMock()
             smtp_mock.return_value = mock_instance
             leaky = (
-                f"auth failed for owner@example.com using {password} on TLS"
+                f"auth failed for owner@example.com using {sample_pw} on TLS"
             )
             mock_instance.__enter__.side_effect = smtplib.SMTPException(leaky)
             env = {
                 "OWNER_GMAIL_ADDRESS": "owner@example.com",
-                "GMAIL_SMTP_APP_PASSWORD": password,
+                "GMAIL_SMTP_APP_PASSWORD": sample_pw,
             }
             with patch.dict(os.environ, env, clear=True):
                 res = gmail_dispatch(
@@ -182,7 +182,7 @@ class TestFallbacksAndSanitizedErrors:
             assert isinstance(res["error"], str) and res["error"]
             serialized = json.dumps(res)
             assert "owner@example.com" not in serialized
-            assert password not in serialized
+            assert sample_pw not in serialized
             packets = {
                 p["message_id"]: p
                 for p in approval_queue.list_pending(_TEST_ROOT)
