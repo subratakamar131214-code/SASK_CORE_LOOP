@@ -11,7 +11,7 @@ import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TextIO, cast
+from typing import Any, TextIO, cast
 
 from src.capital.allocator import (
     SYSTEM_TREASURY,
@@ -73,7 +73,7 @@ from src.ledger.ledger import Ledger, LedgerSummary
 from src.ops.gh import GitHubClient
 from src.ops.heartbeat import HeartbeatCheck, HeartbeatMonitor
 from src.ops.release import ReleaseManager, ReleaseManifest
-from src.pillars import approval_queue, gmail_notifier
+from src.pillars import approval_queue, gmail_notifier, pillar_proposal_engine
 from src.pillars.defect_router import DefectRouter
 from src.pillars.registry import PillarRegistry
 from src.pillars.unlock_manager import regime_status
@@ -1065,6 +1065,45 @@ def run_smtp_smoke_test(ctx: Context) -> JsonObject:
     return payload
 
 
+def run_draft_pillar_proposal(ctx: Context) -> JsonObject:
+    """Draft and pre-check one synthetic PROPOSED_PILLAR packet (proposal-only)."""
+    live_ids = pillar_proposal_engine.live_pillar_ids(ctx.root)
+    packet = pillar_proposal_engine.draft_pillar_proposal(
+        proposed_id="workflow_capability_gap",
+        display_name="Workflow Capability Gap",
+        rationale="Synthetic discovery signal for proposal-only expansion engine.",
+        signals=[
+            {
+                "source": "system_insider",
+                "category": "boundary_saturation",
+                "capability": "missing_workflow_capability",
+                "summary": "recurring workflow capability gap signal",
+            }
+        ],
+        root=ctx.root,
+    )
+    precheck = approval_queue.validate_pillar_proposal(packet, root=ctx.root)
+    staged: dict[str, Any] | None = None
+    if (
+        not ctx.dry_run
+        and precheck["precheck_status"] == approval_queue.PRECHECK_PASSED
+    ):
+        staged = pillar_proposal_engine.stage_pillar_proposal(packet, root=ctx.root)
+    payload: JsonObject = {
+        "packet_type": str(packet["packet_type"]),
+        "proposed_id": str(packet["proposed_id"]),
+        "status": str(packet["status"]),
+        "precheck_status": str(precheck["precheck_status"]),
+        "precheck_reasons": list(precheck["precheck_reasons"]),
+        "approval_status": str(precheck["approval_status"]),
+        "live_pillar_count": len(live_ids),
+        "staged": staged is not None,
+    }
+    if staged is not None:
+        payload["message_id"] = str(staged["message_id"])
+    return payload
+
+
 def run_dispatch_pending_approvals(ctx: Context) -> JsonObject:
     packets = approval_queue.list_pending(ctx.root)
     results: list[JsonObject] = []
@@ -1240,6 +1279,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="send one synthetic Gmail SMTP connectivity check (safe fallback without credentials)",
     )
+    parser.add_argument(
+        "--draft-pillar-proposal",
+        action="store_true",
+        help="draft and pre-check a synthetic proposal-only pillar packet (no mutation)",
+    )
     parser.add_argument("--status", action="store_true", help="print system status")
     parser.add_argument("--online", action="store_true", help="allow free-tier network APIs")
     parser.add_argument("--offline", action="store_true", help="force deterministic fallback")
@@ -1299,6 +1343,17 @@ def main(argv: list[str] | None = None) -> int:
             results["dispatch_approvals"] = run_dispatch_pending_approvals(ctx)
         if args.send_smtp_smoke_test:
             results["smtp_smoke_test"] = run_smtp_smoke_test(ctx)
+        if args.draft_pillar_proposal:
+            proposal = run_draft_pillar_proposal(ctx)
+            results["pillar_proposal"] = proposal
+            for key in (
+                "packet_type",
+                "status",
+                "precheck_status",
+                "approval_status",
+                "live_pillar_count",
+            ):
+                results[key] = proposal[key]
         if args.status or not any(
             (
                 args.cycle,
@@ -1316,6 +1371,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.list_pending_approvals,
                 args.dispatch_pending_approvals,
                 args.send_smtp_smoke_test,
+                args.draft_pillar_proposal,
             )
         ):
             results["status"] = status_report(ctx)
